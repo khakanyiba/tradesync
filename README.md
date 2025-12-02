@@ -27,7 +27,7 @@ The application follows a **Publisher-Subscriber** pattern:
 * **Data Visualization:** Recharts
 * **External API:** CoinGecko
 
-##Running Locally
+## Running Locally
 
 1. **Clone the repository**
    ```bash
