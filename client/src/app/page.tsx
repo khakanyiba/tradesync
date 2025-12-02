@@ -21,9 +21,12 @@ export default function Home() {
   const [isConnected, setIsConnected] = useState(false);
   const [tradeAmount, setTradeAmount] = useState<string>("1000"); // Default trade size R1,000
 
+  const SOCKET_URL = process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:3001";
+
   useEffect(() => {
-    // Initialize socket connection
-    socket = io("http://localhost:3001");
+    // Connect using the dynamic URL
+    socket = io(SOCKET_URL);
+    console.log("Connecting to backend at:", SOCKET_URL);
 
     socket.on("connect", () => {
       setIsConnected(true);
